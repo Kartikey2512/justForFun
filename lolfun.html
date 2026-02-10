@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Ayushi ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    .container {
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 10px;
+    }
+
+    .main-btn {
+      background: white;
+      color: #ff4d6d;
+      font-weight: bold;
+    }
+
+    .main-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .big-text {
+      font-size: 3rem;
+      animation: pop 1s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    /* hearts background */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(255,255,255,0.6);
+      transform: rotate(45deg);
+      animation: float 6s infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(45deg); }
+      to { transform: translateY(-10vh) rotate(45deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="content">
+    <h1>Hey Ayushi 💕</h1>
+    <button class="main-btn" onclick="nextStep()">Click me</button>
+  </div>
+
+  <script>
+    const messages = [
+      "I want to tell you something...",
+      "But promise you won’t laugh 😅",
+      "Okay okay... last click...",
+      "Ready?"
+    ];
+
+    let step = 0;
+
+    function nextStep() {
+      const content = document.getElementById("content");
+
+      if (step < messages.length) {
+        content.innerHTML = `
+          <h1>${messages[step]}</h1>
+          <button class="main-btn" onclick="nextStep()">Next ❤️</button>
+        `;
+        step++;
+      } else {
+        showProposal();
+      }
+    }
+
+    function showProposal() {
+      const content = document.getElementById("content");
+
+      content.innerHTML = `
+        <h1 class="big-text">Ayushi ❤️<br><br>Can you ask that GAY SHUBHAM to Fuck off..?</h1>
+        <button class="main-btn" onclick="yes()">YES 💖</button>
+        <button class="main-btn" id="noBtn" onmouseover="moveNo()">No 🙈</button>
+      `;
+    }
+
+    function yes() {
+      document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;color:white;font-size:3rem;">
+          YAYYY!! 💕You made me the happiest person alive!
+        </div>
+      `;
+    }
+
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      btn.style.position = "absolute";
+      btn.style.top = Math.random() * 80 + "%";
+      btn.style.left = Math.random() * 80 + "%";
+    }
+
+    // floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+  </script>
+
+</body>
+</html>
