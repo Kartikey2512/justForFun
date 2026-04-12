@@ -47,7 +47,6 @@
       transform: scale(1.1);
     }
 
-    /* smaller elegant proposal text */
     .big-text {
       font-size: 1.8rem;
       max-width: 500px;
@@ -56,7 +55,6 @@
       line-height: 1.6;
     }
 
-    /* highlight final line */
     .highlight {
       font-size: 2.2rem;
       font-weight: bold;
@@ -64,12 +62,20 @@
       margin-top: 15px;
     }
 
+    /* final page smaller text */
+    .final-text {
+      font-size: 1.6rem;
+      max-width: 500px;
+      line-height: 1.6;
+      text-align: center;
+      animation: pop 1s ease forwards;
+    }
+
     @keyframes pop {
       0% { transform: scale(0); }
       100% { transform: scale(1); }
     }
 
-    /* hearts background (UNCHANGED) */
     .heart {
       position: absolute;
       width: 20px;
@@ -154,9 +160,10 @@
 
     function yes() {
       document.body.innerHTML = `
-        <div style="display:flex;justify-content:center;align-items:center;height:100vh;color:white;font-size:2.5rem;text-align:center;">
+        <div class="final-text">
           💕 You just made me the happiest person alive! 💕<br><br>
-          I promise to always keep you smiling ❤️
+          I promise to always keep you smiling,<br>
+          respect you, and stand by you ❤️
         </div>
       `;
     }
@@ -168,7 +175,6 @@
       btn.style.left = Math.random() * 80 + "%";
     }
 
-    // floating hearts (UNCHANGED)
     setInterval(() => {
       const heart = document.createElement("div");
       heart.className = "heart";
