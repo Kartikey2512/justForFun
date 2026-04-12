@@ -2,286 +2,208 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>For Saylee ❤️</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary-pink: #ff4d6d;
+      --glass-bg: rgba(255, 255, 255, 0.2);
+    }
 
     body {
-      min-height: 100vh;
+      margin: 0;
+      height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #ff6b95, #ffb347, #ff6b95);
-      background-size: 300% 300%;
-      animation: bgShift 8s ease infinite;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
       overflow: hidden;
       text-align: center;
       color: white;
     }
 
-    @keyframes bgShift {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Card */
-    .card {
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 24px;
-      padding: 28px 24px;
-      width: min(88vw, 360px);
-      box-shadow: 0 8px 32px rgba(255,80,120,0.3);
-      animation: cardIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
-      position: relative;
+    .container {
       z-index: 10;
-    }
-
-    @keyframes cardIn {
-      from { opacity: 0; transform: scale(0.7) translateY(30px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .emoji-big {
-      font-size: clamp(2rem, 10vw, 2.8rem);
-      display: block;
-      margin-bottom: 6px;
-      animation: pulse 1.5s ease infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50%       { transform: scale(1.15); }
+      width: 85%;
+      max-width: 420px;
+      padding: 30px 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      transition: all 0.5s ease;
     }
 
     h1 {
-      font-size: clamp(1rem, 4.5vw, 1.25rem);
+      font-size: clamp(1.4rem, 5vw, 1.8rem);
       font-weight: 600;
-      line-height: 1.45;
+      margin-bottom: 24px;
+      line-height: 1;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .message-text {
+      font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+      line-height: 1;
+      font-weight: 300;
       margin-bottom: 20px;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.15);
     }
 
-    .msg-text {
-      font-size: clamp(0.85rem, 3.5vw, 1rem);
-      line-height: 1.6;
-      margin-bottom: 20px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.1);
-    }
-
-    /* Progress dots */
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-    .dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.35);
-      transition: background 0.3s, transform 0.3s;
-    }
-    .dot.active {
-      background: white;
-      transform: scale(1.3);
-    }
-
-    /* Buttons */
-    .btn-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .highlight {
+      display: block;
+      font-weight: 600;
+      font-size: clamp(1.2rem, 4.5vw, 1.4rem);
+      margin-top: 15px;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
 
     button {
-      padding: 10px 26px;
+      padding: 12px 28px;
       border-radius: 50px;
       border: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: clamp(0.8rem, 3vw, 0.95rem);
+      font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      margin: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     }
 
-    .btn-yes {
+    .main-btn {
       background: white;
-      color: #ff4d6d;
-      box-shadow: 0 4px 15px rgba(255,77,109,0.4);
-    }
-    .btn-yes:hover  { transform: scale(1.08); }
-    .btn-yes:active { transform: scale(0.96); }
-
-    .btn-no {
-      background: rgba(255,255,255,0.2);
-      color: white;
-      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--primary-pink);
     }
 
-    /* Proposal text */
-    .proposal {
-      font-size: clamp(0.82rem, 3.2vw, 0.98rem);
-      line-height: 1.75;
-      margin-bottom: 20px;
-    }
-    .proposal .ask {
-      display: block;
-      font-size: clamp(1rem, 4.5vw, 1.3rem);
-      font-weight: 700;
-      margin-top: 14px;
-      animation: pulse 1.2s ease infinite;
+    .main-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
     }
 
-    /* Final */
-    .final {
-      font-size: clamp(0.88rem, 3.5vw, 1.05rem);
-      line-height: 1.75;
-    }
-    .final .big {
-      font-size: clamp(1.1rem, 5vw, 1.4rem);
-      font-weight: 700;
-      display: block;
-      margin-bottom: 10px;
-      animation: pulse 1.2s ease infinite;
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Floating hearts */
+    .fade-line {
+      opacity: 0;
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    /* Background Hearts */
     .heart {
-      position: fixed;
-      font-size: clamp(14px, 3vw, 22px);
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.4);
+      transform: rotate(45deg);
       pointer-events: none;
-      animation: floatUp linear forwards;
-      z-index: 1;
+      animation: float Up 6s linear infinite;
     }
+
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before { top: -7.5px; left: 0; }
+    .heart::after { left: -7.5px; top: 0; }
+
     @keyframes floatUp {
-      0%   { transform: translateY(100vh) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+      0% { transform: translateY(110vh) rotate(45deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
-  <div class="card" id="card"></div>
+  <div class="container" id="content">
+    <h1 class="fade-line">Hey Saylee 💕</h1>
+    <button class="main-btn" onclick="nextStep()">Open this</button>
+  </div>
 
   <script>
     const messages = [
-      { emoji: "💕", text: "Hey Saylee…\nI've been meaning to tell you something." },
-      { emoji: "😊", text: "Every time I see you,\nmy day instantly feels better." },
-      { emoji: "✨", text: "There's something about you\nthat I just can't explain…" },
-      { emoji: "💖", text: "Your smile, your presence —\nit just feels right." },
-      { emoji: "❤️", text: "Today I finally gathered\nthe courage to say this." }
+      "I’ve been meaning to tell you something...",
+      "Every time I see you, my day instantly feels better 😊",
+      "There’s something about you that I can’t explain...",
+      "Your smile, your presence… it just feels right ✨",
+      "And today, I finally gathered the courage to say this ❤️"
     ];
 
     let step = 0;
-    const card = document.getElementById("card");
 
-    function render(html) {
-      card.style.animation = "none";
-      card.offsetHeight; // reflow
-      card.style.animation = "cardIn 0.45s cubic-bezier(0.175,0.885,0.32,1.275) forwards";
-      card.innerHTML = html;
-    }
-
-    function dotsHTML(current, total) {
-      return `<div class="dots">${Array.from({length: total}, (_,i) =>
-        `<div class="dot ${i <= current ? 'active' : ''}"></div>`).join('')}</div>`;
-    }
-
-    function showStep() {
+    function nextStep() {
+      const content = document.getElementById("content");
       if (step < messages.length) {
-        const m = messages[step];
-        const textFormatted = m.text.replace(/\n/g, "<br>");
-        render(`
-          <span class="emoji-big">${m.emoji}</span>
-          ${dotsHTML(step, messages.length)}
-          <h1>${textFormatted}</h1>
-          <div class="btn-row">
-            <button class="btn-yes" onclick="nextStep()">Next ❤️</button>
-          </div>
-        `);
+        content.innerHTML = `
+          <h1 class="fade-line">${messages[step]}</h1>
+          <button class="main-btn" onclick="nextStep()">Next ❤️</button>
+        `;
         step++;
       } else {
         showProposal();
       }
     }
 
-    function nextStep() { showStep(); }
-
     function showProposal() {
-      render(`
-        <span class="emoji-big">💍</span>
-        <div class="proposal">
-          You've become a very special part of my life.<br>
-          You bring happiness without trying,<br>
-          and peace without saying a word.<br><br>
-          I want you to be in my future… 💖
-          <span class="ask">Will you be mine? 🌹</span>
+      const content = document.getElementById("content");
+      content.innerHTML = `
+        <div class="message-text">
+          <span class="fade-line" style="animation-delay: 0.2s">Saylee ❤️</span><br>
+          <span class="fade-line" style="animation-delay: 0.4s">You’ve become a special part of my life.</span><br>
+          <span class="fade-line" style="animation-delay: 0.6s">You bring peace without saying a word.</span><br>
+          <span class="fade-line" style="animation-delay: 0.8s">I want you in my future... 💖</span>
+          <span class="highlight fade-line" style="animation-delay: 1.2s">Will you be mine?</span>
         </div>
-        <div class="btn-row">
-          <button class="btn-yes" onclick="yes()">YES 💖</button>
-          <button class="btn-no" id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">No 🙈</button>
-        </div>
-      `);
+        <button class="main-btn fade-line" style="animation-delay: 1.5s" onclick="yes()">YES 💖</button>
+        <button class="main-btn fade-line" style="animation-delay: 1.5s; background: rgba(255,255,255,0.1); color: white;" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No 🙈</button>
+      `;
     }
 
     function yes() {
-      render(`
-        <span class="emoji-big">🥰</span>
-        <div class="final">
-          <span class="big">You said YES! 💕</span>
-          You just made me the happiest person alive.<br><br>
-          I promise to always keep you smiling,<br>
-          respect you, and stand by you ❤️
+      document.getElementById("content").style.transform = "scale(1.1)";
+      document.body.innerHTML = `
+        <div class="container" style="background: none; border: none; box-shadow: none;">
+          <h1 class="fade-line">💕 You made me the happiest! 💕</h1>
+          <p class="fade-line" style="animation-delay: 0.4s">I promise to always keep you smiling and stand by you. ❤️</p>
         </div>
-      `);
-      launchBurst();
+      `;
+      // Burst of more hearts
+      for(let i=0; i<20; i++) spawnHeart(true);
     }
 
     function moveNo() {
       const btn = document.getElementById("noBtn");
-      if (!btn) return;
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight);
       btn.style.position = "fixed";
-      btn.style.top  = (10 + Math.random() * 75) + "%";
-      btn.style.left = (5  + Math.random() * 80) + "%";
-      btn.style.zIndex = 999;
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
     }
 
-    // Floating hearts
-    const EMOJIS = ["❤️","💕","💖","💗","🌸","✨","💝"];
-    setInterval(() => {
-      const h = document.createElement("div");
-      h.className = "heart";
-      h.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
-      h.style.left = Math.random() * 100 + "vw";
-      h.style.animationDuration = (3 + Math.random() * 4) + "s";
-      document.body.appendChild(h);
-      setTimeout(() => h.remove(), 7000);
-    }, 400);
-
-    function launchBurst() {
-      for (let i = 0; i < 18; i++) {
-        setTimeout(() => {
-          const h = document.createElement("div");
-          h.className = "heart";
-          h.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
-          h.style.left = Math.random() * 100 + "vw";
-          h.style.fontSize = (18 + Math.random() * 20) + "px";
-          h.style.animationDuration = (1.5 + Math.random() * 2) + "s";
-          document.body.appendChild(h);
-          setTimeout(() => h.remove(), 3500);
-        }, i * 80);
-      }
+    function spawnHeart(isBurst = false) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      const duration = isBurst ? (Math.random() * 2 + 1) : (Math.random() * 3 + 3);
+      heart.style.animation = `floatUp ${duration}s linear infinite`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
     }
 
-    // Start
-    showStep();
+    setInterval(spawnHeart, 400);
   </script>
+
 </body>
 </html>
