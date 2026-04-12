@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>For Ayushi ❤️</title>
+  <title>For Saylee ❤️</title>
   <style>
     body {
       margin: 0;
@@ -11,7 +11,7 @@
       justify-content: center;
       align-items: center;
       font-family: "Poppins", sans-serif;
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
       overflow: hidden;
       text-align: center;
       color: white;
@@ -19,6 +19,7 @@
 
     .container {
       z-index: 2;
+      max-width: 500px;
     }
 
     h1 {
@@ -47,8 +48,9 @@
     }
 
     .big-text {
-      font-size: 3rem;
+      font-size: 2.5rem;
       animation: pop 1s ease forwards;
+      line-height: 1.5;
     }
 
     @keyframes pop {
@@ -56,7 +58,7 @@
       100% { transform: scale(1); }
     }
 
-    /* hearts background */
+    /* hearts */
     .heart {
       position: absolute;
       width: 20px;
@@ -88,16 +90,17 @@
 <body>
 
   <div class="container" id="content">
-    <h1>Hey Ayushi 💕</h1>
+    <h1>Hey Saylee 💕</h1>
     <button class="main-btn" onclick="nextStep()">Click me</button>
   </div>
 
   <script>
     const messages = [
-      "I want to tell you something...",
-      "But promise you won’t laugh 😅",
-      "Okay okay... last click...",
-      "Ready?"
+      "I’ve been wanting to tell you something for a while...",
+      "Every time I see you, my day instantly becomes better 😊",
+      "There’s something about you I just can’t explain...",
+      "Your smile, your vibe… everything feels special ✨",
+      "And today... I finally want to say it ❤️"
     ];
 
     let step = 0;
@@ -120,7 +123,17 @@
       const content = document.getElementById("content");
 
       content.innerHTML = `
-        <h1 class="big-text">Ayushi ❤️<br><br>Can you ask that GAY SHUBHAM to Fuck off..?</h1>
+        <h1 class="big-text">
+          Saylee ❤️<br><br>
+          You are the most beautiful part of my days,<br>
+          the calm in my chaos,<br>
+          and the reason behind my smiles.<br><br>
+          
+          I don’t know what the future holds,<br>
+          but I know I want you in it... 💖<br><br>
+          
+          <b>Will you be mine?</b>
+        </h1>
         <button class="main-btn" onclick="yes()">YES 💖</button>
         <button class="main-btn" id="noBtn" onmouseover="moveNo()">No 🙈</button>
       `;
@@ -128,8 +141,9 @@
 
     function yes() {
       document.body.innerHTML = `
-        <div style="display:flex;justify-content:center;align-items:center;height:100vh;color:white;font-size:3rem;">
-          YAYYY!! 💕You made me the happiest person alive!
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;color:white;font-size:2.5rem;text-align:center;">
+          💕 You just made me the happiest person alive! 💕<br><br>
+          I promise to keep you smiling always ❤️
         </div>
       `;
     }
