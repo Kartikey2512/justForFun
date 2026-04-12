@@ -11,7 +11,7 @@
       justify-content: center;
       align-items: center;
       font-family: "Poppins", sans-serif;
-      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
       overflow: hidden;
       text-align: center;
       color: white;
@@ -47,10 +47,21 @@
       transform: scale(1.1);
     }
 
+    /* smaller elegant proposal text */
     .big-text {
-      font-size: 2.5rem;
+      font-size: 1.8rem;
+      max-width: 500px;
+      margin: auto;
       animation: pop 1s ease forwards;
-      line-height: 1.5;
+      line-height: 1.6;
+    }
+
+    /* highlight final line */
+    .highlight {
+      font-size: 2.2rem;
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
     }
 
     @keyframes pop {
@@ -58,7 +69,7 @@
       100% { transform: scale(1); }
     }
 
-    /* hearts */
+    /* hearts background (UNCHANGED) */
     .heart {
       position: absolute;
       width: 20px;
@@ -96,11 +107,11 @@
 
   <script>
     const messages = [
-      "I’ve been wanting to tell you something for a while...",
-      "Every time I see you, my day instantly becomes better 😊",
-      "There’s something about you I just can’t explain...",
-      "Your smile, your vibe… everything feels special ✨",
-      "And today... I finally want to say it ❤️"
+      "I’ve been meaning to tell you something...",
+      "Every time I see you, my day instantly feels better 😊",
+      "There’s something about you that I can’t explain...",
+      "Your smile, your presence… it just feels right ✨",
+      "And today, I finally gathered the courage to say this ❤️"
     ];
 
     let step = 0;
@@ -125,14 +136,16 @@
       content.innerHTML = `
         <h1 class="big-text">
           Saylee ❤️<br><br>
-          You are the most beautiful part of my days,<br>
-          the calm in my chaos,<br>
-          and the reason behind my smiles.<br><br>
+          You’ve become a very special part of my life,<br>
+          more than I ever expected.<br><br>
+          
+          You bring happiness without trying,<br>
+          and peace without saying a word.<br><br>
           
           I don’t know what the future holds,<br>
-          but I know I want you in it... 💖<br><br>
+          but I know I want you to be in mine... 💖<br><br>
           
-          <b>Will you be mine?</b>
+          <span class="highlight">Will you be mine?</span>
         </h1>
         <button class="main-btn" onclick="yes()">YES 💖</button>
         <button class="main-btn" id="noBtn" onmouseover="moveNo()">No 🙈</button>
@@ -143,7 +156,7 @@
       document.body.innerHTML = `
         <div style="display:flex;justify-content:center;align-items:center;height:100vh;color:white;font-size:2.5rem;text-align:center;">
           💕 You just made me the happiest person alive! 💕<br><br>
-          I promise to keep you smiling always ❤️
+          I promise to always keep you smiling ❤️
         </div>
       `;
     }
@@ -155,7 +168,7 @@
       btn.style.left = Math.random() * 80 + "%";
     }
 
-    // floating hearts
+    // floating hearts (UNCHANGED)
     setInterval(() => {
       const heart = document.createElement("div");
       heart.className = "heart";
